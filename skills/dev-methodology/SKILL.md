@@ -23,6 +23,9 @@ template first, then carry the change into the projects by hand.
 - **Code, scripts, hooks and dependency choices:** load the `ponytail:ponytail` skill (level
   `full`) before writing, in every branch; this also applies to subagents, through their prompt. If
   `ponytail:ponytail` is not installed, tell the user before going on.
+- **Text for people** (screen copy, user docs, README, blog, release notes): follow the "Text for
+  people" section of [templates/CLAUDE.md](templates/CLAUDE.md), also before the project has its
+  own CLAUDE.md.
 
 ## Branches
 
@@ -39,7 +42,8 @@ template first, then carry the change into the projects by hand.
   `github.com/vercel-labs/agent-skills` (folder `skills/react-best-practices`) with an `ORIGIN.md`
   that records the commit and the license.
 - **Screens** (a site, a dashboard, mockups or design-tool boards): `templates/skills/ui-design/` becomes
-  the project skill `.claude/skills/ui-design/`, for the look of every screen and its copy.
+  the project skill `.claude/skills/ui-design/`, for the look of every screen and its copy; it
+  works with the `impeccable` plugin (README, "Dependencies").
 
 ## Bootstrap
 

@@ -117,6 +117,29 @@ visible result. Public examples use `example.com`/`.org`/`.net`; sensitive data 
 HTML before the screenshot (placeholder with `| mask: <what>`). Architecture and internal APIs live
 elsewhere.
 
+## Text for people
+
+Covers what people outside the development loop read: screen and interface copy (pages, i18n
+strings, emails), `docs/user/`, README, blog posts, newsletters, release notes. Chat replies,
+commits, PRs, specs and ADRs follow their own sections.
+
+1. **Facts.** Collect the facts from their sources (data files, specs, the user's words). The text
+   carries only these facts.
+2. **Writing skills of the content language.**
+   - Italian: write with `italiano-scrittura-anti-ai` (its non-negotiable rules), run its
+     `controlla_testo.py` on the draft, then revise with `umanizzatore`, which runs humanizer, its
+     Italian catalogue with `scan_it.py`, then structural-humanizer. Each skill gives the command
+     for its script.
+   - Any other language: revise with `humanizer`, then `structural-humanizer`.
+   - A missing skill: name it to the user with its install line (README of dev-methodology,
+     "Dependencies") and wait for the answer.
+3. **Project first.** The facts, the register and the voice recorded by the project (constitution,
+   `ui-design`, `DESIGN.md`, the user's words) win over the skills. A detail, number, name, quote or
+   personal experience suggested by a skill enters the text only when step 1 holds it.
+
+Done when the scripts of step 2 run clean on the final text (or each finding is kept with its
+reason) and every fact in the text has its source.
+
 ## Dashboard (`dashboard/`)
 
 Detailed rules live in the project skill **`dashboard-react`**: load it for every piece of work in

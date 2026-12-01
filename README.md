@@ -14,7 +14,7 @@ The plugin ships one skill, `dev-methodology`, with three uses:
 | Use | When | What happens |
 |---|---|---|
 | **Bootstrap** | a new repo, or one without the pipeline | asks only the decisions that change the files, installs bmad and spec-kit, copies the templates (constitution, `CLAUDE.md`, git hooks, review script, bmad override, glossary), fills the placeholders and checks the result |
-| **Day-to-day work** | a repo that already follows the methodology | the project's `CLAUDE.md` drives the work; the skill adds the rules for replies and for ponytail |
+| **Day-to-day work** | a repo that already follows the methodology | the project's `CLAUDE.md` drives the work; the skill adds the rules for replies, for ponytail and for text for people |
 | **Troubleshooting** | something breaks | a symptom → cause → fix table for known failures: Cargo builds and worktrees, stuck subagents, hanging BDD suites, migrations, external service stubs, user proof runs, `claude` in scripts, Penpot |
 
 Claude loads it on its own when you start a project or hit one of those failures; you can also ask
@@ -87,10 +87,19 @@ Restart Claude Code afterwards to load the new version.
 | [Claude Code](https://docs.claude.com/en/docs/claude-code) | plugin host; the `claude` CLI also runs the advisory review in `pre-push` | see the docs |
 | [ponytail](https://github.com/DietrichGebert/ponytail) plugin | mandatory for every piece of code work (`ponytail:ponytail`, `ponytail-review`, `ponytail-debt`) | `claude plugin marketplace add DietrichGebert/ponytail` then `claude plugin install ponytail@ponytail` |
 | [superpowers](https://github.com/anthropics/claude-plugins-official) plugin | `superpowers:systematic-debugging` for bugfixes | `claude plugin install superpowers@claude-plugins-official` |
+| [humanizer](https://github.com/blader/humanizer) plugin | text for people in any language ("Text for people" in `templates/CLAUDE.md`) | `claude plugin marketplace add blader/humanizer` then `claude plugin install humanizer@humanizer` |
+| [scrivi-come-un-umano](https://github.com/andreadorizza/scrivi-come-un-umano) (`umanizzatore`, `structural-humanizer`) | structural pass on text for people in any language; Italian catalogue of AI signals | `git clone https://github.com/andreadorizza/scrivi-come-un-umano ~/.claude/vendor/scrivi-come-un-umano` then `bash ~/.claude/vendor/scrivi-come-un-umano/install.sh` (links the skills into `~/.claude/skills/`) |
+| [italiano-scrittura-anti-ai](https://github.com/mario-montanari/italiano-scrittura-anti-ai) plugin | text for people in Italian | `claude plugin marketplace add mario-montanari/italiano-scrittura-anti-ai` then `claude plugin install italiano-scrittura-anti-ai@mario-montanari-skills` |
+| [impeccable](https://github.com/pbakaus/impeccable) plugin | projects with screens (`ui-design` skill); it adds edit hooks, and its telemetry is on until `DO_NOT_TRACK=1` | `claude plugin marketplace add pbakaus/impeccable` then `claude plugin install impeccable@impeccable` |
 | [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) (`bmad-method`, tested 6.12.0) | product phase: brief, PRD, UX, architecture, epics, sprints, retrospectives | installed per project with `npx` (needs Node.js) |
 | [spec-kit](https://github.com/github/spec-kit) (`specify` CLI, tested 1.0.1) | per-story spec, clarify, plan, tasks | `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git` |
 | git, bash, perl | hooks, scripts, placeholder substitution | system packages |
 | [gh](https://cli.github.com/) | pull requests | system package |
+
+The writing skills and impeccable stay separate installs, updated with their own tools: plugins
+with `claude plugin marketplace update <marketplace>` and `claude plugin update
+<plugin>@<marketplace>`, scrivi-come-un-umano with `git pull` in its clone. Projects never copy
+them.
 
 ### Needed by the projects it creates
 
