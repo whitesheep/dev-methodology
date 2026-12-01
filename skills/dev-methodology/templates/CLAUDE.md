@@ -288,6 +288,11 @@ to do next.
   order risks being misread and when the user asks for clarification; then back to the short
   style.
 - The style is applied, never named.
+- Before sending, reread the reply with `humanizer` (for Italian, with the `umanizzatore` catalogue
+  as well) and fix what it flags: the decision opens the reply, items are plain sentences rather
+  than entries with a bold label, each point is stated once, a claim stands on its own without a
+  contrast with something nobody said, commas or colons take the place of dashes. Fragments of the
+  short style stay.
 
 **Interaction**
 
