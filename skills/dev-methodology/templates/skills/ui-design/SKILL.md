@@ -16,6 +16,14 @@ the design file, the CSS or a screenshot.
 2. Choose the base for this product: what it sells, who reads it, the real data it shows.
 3. Before showing the work, run every check and fix what fails.
 
+## Tools
+
+Screens are designed with the `impeccable` skill: `shape` before the first drawing, `critique` and
+`audit` on the prototype, `polish` before the PR (it changes code, so the subagent that writes the
+code runs it). This skill and the project's `DESIGN.md` are its brief: on a conflict, these rules
+win. The copy of every screen follows the "Text for people" section of `CLAUDE.md`. If `impeccable`
+is missing, tell the user before going on.
+
 ## When you review
 
 Go through the checks one by one. For each rule report **pass** or **fail** with the evidence (the
