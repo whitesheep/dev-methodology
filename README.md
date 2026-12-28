@@ -27,7 +27,8 @@ bmad (product)        brief → PRD → UX → architecture → epics and storie
                                          │
                        architecture gate: approved in chat + spine PR merged
                                          │
-spec-kit (per story)  specify → clarify → plan (Constitution Check) → tasks
+spec-kit (per story)  specify → clarify (worked examples approved by the user)
+                      → plan (Constitution Check, invariants) → tasks
                                          │
 BDD                   Gherkin scenarios in the content language, run and seen red
                                          │
@@ -42,8 +43,9 @@ end of sprint         sprint status → retrospective → ponytail debt → semv
 The rules live in three places, each the only source for its topic:
 
 - **constitution** (`.specify/memory/constitution.md`): principles. Architecture before code, BDD
-  first and TDD inside, pure hexagonal domain, tight boundaries, typed data, simplicity (ponytail
-  and macros), no Python, code in English with comments in the content language.
+  first and TDD inside, property tests on the invariants, pure hexagonal domain with illegal states
+  unrepresentable, tight boundaries, typed data, simplicity (ponytail and macros), no Python, code in
+  English with comments in the content language.
 - **`CLAUDE.md`**: the operating manual. Repo layout, ADRs, where each piece of work starts, the
   sprint pipeline, BDD, user docs, dashboard, ponytail, the subagent prompt, gate, git, builds,
   graphify, and how to reply and interact.
@@ -107,6 +109,7 @@ them.
 |---|---|
 | Rust toolchain via `rustup` (`rustfmt`, `clippy`; version pinned by `rust-toolchain.toml`) | from the first code story; the hooks skip Cargo checks until a `Cargo.toml` exists |
 | `cucumber`, `wiremock`, `testcontainers` crates and Docker | BDD scenarios at the public boundary, simulated external services, real database |
+| `proptest` crate | property tests on the domain invariants |
 | Node.js and npm | the React dashboard: TypeScript, React Router, TanStack Query, vanilla-extract, Vitest and Testing Library, Playwright with `playwright-bdd`, Storybook, Biome |
 | [Penpot](https://penpot.app/) with its MCP server | optional: dashboard pages are drawn there before the code |
 | [graphify](https://github.com/safishamsi/graphify) | optional: code graph refreshed by `post-commit`; the hook does nothing without it |

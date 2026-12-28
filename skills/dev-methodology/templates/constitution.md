@@ -15,14 +15,21 @@ alternative it discarded.
 Every story enters through Gherkin scenarios in {{CONTENT_LANGUAGE}} (`features/<area>/<story>.feature`,
 `# language: {{GHERKIN_CODE}}`) run with `cucumber` at the public boundary of the system; external services are
 simulated. Scenarios are written and seen **failing** before the code. Inside, TDD
-red → green → refactor. A bug is fixed starting from a scenario that reproduces it. No merge with
-red scenarios or tests.
+red → green → refactor. Every invariant the pure domain can check (money, quantities, states,
+parsers) and its types do not already guarantee has a property test (`proptest`), written and seen
+red before the code; an invariant that only the database can hold (uniqueness, concurrent writes) is
+proven by a scenario on the real database. A bug is fixed starting from a scenario that reproduces
+it. No merge with red scenarios or tests.
 
 ### III. Pure hexagonal domain
 The domain crate does no I/O and does not depend on async runtimes, HTTP clients or database
 drivers: the Cargo graph enforces it (`purity.rs` test on the forbidden dependencies). Ports in the
 domain, adapters outside, **a single composition root**: changing an adapter = one line there.
 Gateway = one-shot external service; Repository = collection of owned aggregates.
+The domain types make **illegal states unrepresentable**: newtypes with a validating constructor for
+ids, amounts and quantities; one enum whose variants carry their own data for states that exclude
+each other, in place of combinations of `bool` and `Option`; the transitions of a state in a single
+place, with an exhaustive `match` that names every variant (no `_`).
 
 ### IV. Tight boundaries
 Serde validation at the boundary: invalid input = validation error, never a panic, never
@@ -32,8 +39,10 @@ arrives. Never log tokens, keys, cookies, secrets.
 
 ### V. Typed data
 Typed columns and child tables for the data the system interprets; no `jsonb`/`TEXT JSON` for
-structured data. The application's database user is not a superuser and does not have
-`BYPASSRLS`.{{DATA_EXTRA}}
+structured data. Every invariant that `NOT NULL`, `CHECK`, `UNIQUE` or `FOREIGN KEY` can express is
+also a constraint in the database, next to the check in the domain; the invariants across several
+rows (e.g. a sum) stay in the domain, without triggers. The application's database user is not a
+superuser and does not have `BYPASSRLS`.{{DATA_EXTRA}}
 
 ### VI. Simplicity (ponytail)
 YAGNI, shortest diff, no single-use abstractions; every piece of code work applies the
