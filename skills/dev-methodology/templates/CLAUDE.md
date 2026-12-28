@@ -56,11 +56,19 @@ through bmad and spec-kit.
    `bmad-architecture` → `bmad-create-epics-and-stories` → `bmad-sprint-planning`.
    Sprint = 1–3 stories, each one provable by the user.
 2. **spec-kit (per story):** `speckit-specify` → `speckit-clarify` → `speckit-plan`
-   (Constitution Check and a line "macro candidate: yes/no and why") → `speckit-tasks`.
+   (Constitution Check, a line "macro candidate: yes/no and why" and a line "invariants: which
+   ones, and how each is verified": type, property test, constraint, scenario) → `speckit-tasks`.
    - Before `speckit-tasks`, check that every anchor of the spec (file, type, function) really
      exists in the code.
    - In clarify, for every new mechanism ask "is it really needed?" against the constraints that
      already exist.
+   - Domain rules (calculations, limits, state changes): clarify ends with a table of worked
+     examples, one row per case: rule, input, expected result with the actual values. Every rule
+     has a normal case and its boundary cases (e.g. €100.00 in 3 instalments: 33.34, 33.33, 33.33);
+     for a state change these are the refused and the repeated transitions. Open choices are asked
+     first; then the complete table goes in a chat message, whatever its length, which ends by
+     asking to approve or correct the rows. The user approves the values before `speckit-plan`; the
+     rows become the examples of the scenarios in step 3.
    - External service: in clarify, cost and limits of the plan; in the plan, a spike task on the
      real service (artifacts in `specs/<NNN>/`), the test stub derived only from what the spike
      observed, a smoke test with the real service before the PR.
@@ -103,7 +111,8 @@ version 1.0.1 persists it in `.specify/feature.json` and the next call inherits 
 - Boundary of the scenarios: {{BDD_BOUNDARY}}. External services simulated (`wiremock`); real
   database via `testcontainers` when there is one.
 - Scenarios compare the exact JSON, types included (`3` is not `3.0`).
-- Inside: TDD on the domain (pure, fast tests).
+- Inside: TDD on the domain (pure, fast tests), with the property tests of the invariants listed in
+  the plan.
 - The user's manual proofs run on the real services; mocks live only in the automated tests.
 
 ## User docs (`docs/user/`)
@@ -190,10 +199,11 @@ Task: <task from specs/<NNN-slug>/tasks.md>.
 Rules: identifiers in English following docs/glossary.md, comments and rustdoc in {{CONTENT_LANGUAGE}} on every
 module and public item; consider a macro when it slims the code; the BDD scenarios <file.feature>
 must be red before you write code; cover the edge cases (extreme values, defaults resolved after
-validation, repetitions and concurrency); TDD inside (red → green → refactor); pure domain without
-I/O; adapters behind ports; load the ponytail:ponytail skill (level full) before writing code:
-shortest diff, no single-use abstractions, the domain ports stay. Work on branch <branch>, never on
-main.
+validation, repetitions and concurrency); TDD inside (red → green → refactor), with a property test
+seen red for each invariant the plan assigns to one; illegal states unrepresentable in the domain
+types (constitution III); pure domain without I/O; adapters behind ports; load the
+ponytail:ponytail skill (level full) before writing code: shortest diff, no single-use abstractions,
+the domain ports stay. Work on branch <branch>, never on main.
 Long commands only in the foreground with a timeout up to 10 minutes, never in the background (the
 completion notice does not reach you and you stay stuck); never commands that read from stdin
 (`python3 -`, `cat` without a file), no Python. Do not kill processes or containers you did not
